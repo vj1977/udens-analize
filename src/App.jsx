@@ -57,6 +57,9 @@ export default function App() {
         <Suspense fallback={<LazyFallback />}>
           <Section10_Conclusion />
         </Suspense>
+        <footer className="py-6 text-center font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
+          &copy; VAD 2026
+        </footer>
       </div>
     </LangProvider>
   );

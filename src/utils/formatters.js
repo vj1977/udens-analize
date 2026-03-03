@@ -10,11 +10,13 @@ export function formatNumber(n) {
 }
 
 /**
- * Format a month string from "2021-01" to "21-01".
+ * Format a month string from "2021-01" to "01.21".
  */
 export function formatMonth(monthStr) {
   if (!monthStr || monthStr.length < 7) return monthStr || '';
-  return monthStr.slice(2); // "2021-01" → "21-01"
+  const yy = monthStr.slice(2, 4);
+  const mm = monthStr.slice(5, 7);
+  return `${mm}.${yy}`;
 }
 
 /**

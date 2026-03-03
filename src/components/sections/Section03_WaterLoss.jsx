@@ -46,7 +46,7 @@ export default function Section03_WaterLoss() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-col sm:flex-row flex-wrap items-center sm:items-baseline justify-center gap-6 md:gap-8 my-10 py-8 px-4 rounded-2xl border"
           style={{
@@ -78,7 +78,7 @@ export default function Section03_WaterLoss() {
               <AnimatedCounter value={summaryStats.lossPercentOfTotal} suffix="%" />
             </p>
             <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-              no kopēja
+              {t('label_of_total')}
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export default function Section03_WaterLoss() {
               className="text-2xl sm:text-3xl md:text-5xl font-extrabold font-mono"
               style={{ color: 'var(--water-300)' }}
             >
-              <AnimatedCounter value={6619} suffix="l/dienā" />
+              <AnimatedCounter value={6619} suffix={t('unit_l_day')} />
             </p>
             <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
               {t('stat_daily_losses')}
@@ -99,7 +99,7 @@ export default function Section03_WaterLoss() {
               className="text-lg sm:text-xl md:text-3xl font-extrabold font-mono"
               style={{ color: 'var(--text-primary)' }}
             >
-              <span className="font-mono">{'\u2248'}{summaryStats.dailyBathtubs} vannas</span>
+              <span className="font-mono">{'\u2248'}{summaryStats.dailyBathtubs} {t('label_bathtubs')}</span>
             </p>
             <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
               {t('stat_bathtubs')}
@@ -111,7 +111,7 @@ export default function Section03_WaterLoss() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="rounded-xl border overflow-hidden my-8"
           style={{
@@ -124,10 +124,10 @@ export default function Section03_WaterLoss() {
               <thead>
                 <tr style={{ backgroundColor: 'var(--bg-tertiary)' }}>
                   <th className="text-left px-5 py-3 font-medium" style={{ color: 'var(--text-secondary)' }}>
-                    Rādītajs
+                    {t('label_indicator')}
                   </th>
                   <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                    m³/mēn
+                    {t('label_m3_month')}
                   </th>
                   <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
                     CV%

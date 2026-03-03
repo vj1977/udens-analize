@@ -1,6 +1,10 @@
 import useScrollReveal from '../../hooks/useScrollReveal';
 import useCountUp from '../../hooks/useCountUp';
 
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export default function AnimatedCounter({
   value,
   duration = 2000,
@@ -9,12 +13,17 @@ export default function AnimatedCounter({
   decimals = 0,
 }) {
   const { ref, isVisible } = useScrollReveal(0.2);
-  const current = useCountUp(value, duration, isVisible);
+  const current = useCountUp(
+    value,
+    duration,
+    prefersReducedMotion ? true : isVisible,
+  );
 
+  const display = prefersReducedMotion ? value : current;
   const formatted =
     decimals > 0
-      ? current.toFixed(decimals)
-      : Math.round(current).toLocaleString('lv-LV');
+      ? display.toFixed(decimals)
+      : Math.round(display).toLocaleString('lv-LV');
 
   return (
     <span ref={ref} className="font-mono tabular-nums">

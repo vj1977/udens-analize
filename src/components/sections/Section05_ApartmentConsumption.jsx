@@ -49,7 +49,7 @@ export default function Section05_ApartmentConsumption() {
         <StatCard
           label={t('stat_loss_cost')}
           value={summaryStats.lossCostPerApartment}
-          unit="EUR/mēn"
+          unit={t('unit_eur_month')}
           color="var(--loss-300)"
           delay={0.3}
           decimals={2}

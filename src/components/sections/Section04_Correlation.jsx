@@ -26,15 +26,15 @@ export default function Section04_Correlation() {
 
       <StatsGrid>
         <StatCard
-          label="Dienas patēriņš"
+          label={t('label_daily_consumption')}
           value={summaryStats.dailyConsumption}
-          unit="m³/dienā"
+          unit={t('unit_m3_day')}
           color="var(--water-300)"
           delay={0}
           decimals={1}
         />
         <StatCard
-          label="Nobīdes efekts"
+          label={t('label_offset_effect')}
           value={summaryStats.maxOffsetEffect}
           unit="m³"
           prefix="±"
@@ -42,7 +42,7 @@ export default function Section04_Correlation() {
           delay={0.1}
         />
         <StatCard
-          label="Normas zudumi (10%)"
+          label={t('label_norm_losses')}
           value={summaryStats.normLosses10pct}
           unit="m³"
           color="var(--save-300)"

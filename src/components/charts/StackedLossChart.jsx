@@ -13,6 +13,7 @@ import {
 import { monthlyData, summaryStats } from '../../data/waterData';
 import { formatMonth } from '../../utils/formatters';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -24,6 +25,7 @@ const AXIS_LINE = { stroke: '#1a1a2e' };
 const GRID_STROKE = '#1a1a2e';
 
 function CustomTooltip({ active, payload, label }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
 
   const apartments = payload.find((p) => p.dataKey === 'apartments');
@@ -37,13 +39,13 @@ function CustomTooltip({ active, payload, label }) {
         {label}
       </p>
       <p className="font-mono" style={{ color: '#f0f0f5' }}>
-        Kopā: <span className="font-bold">{total} m³</span>
+        {t('tooltip_total')}: <span className="font-bold">{total} m³</span>
       </p>
       <p className="font-mono" style={{ color: 'var(--water-300)' }}>
-        Dzīvokļi: <span className="font-bold">{apartments?.value} m³</span>
+        {t('tooltip_apartments')}: <span className="font-bold">{apartments?.value} m³</span>
       </p>
       <p className="font-mono" style={{ color: 'var(--loss-300)' }}>
-        Zudumi: <span className="font-bold">{losses?.value} m³</span> ({lossPct}%)
+        {t('tooltip_losses')}: <span className="font-bold">{losses?.value} m³</span> ({lossPct}%)
       </p>
     </div>
   );
@@ -53,16 +55,17 @@ function StackedLossChart() {
   const { t } = useTranslation();
 
   const tickFormatter = (value, index) => {
-    if (index % 4 === 0) return formatMonth(value);
+    if (index % 6 === 0) return formatMonth(value);
     return '';
   };
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section3_title')}>
+    <div className="w-full" role="img" aria-label={t('section3_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <BarChart
           data={monthlyData}
-          margin={{ top: 10, right: 120, left: 0, bottom: 30 }}
+          margin={{ top: 10, right: 120, left: 0, bottom: 15 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"
@@ -73,8 +76,8 @@ function StackedLossChart() {
             dataKey="month"
             tickFormatter={tickFormatter}
             tick={AXIS_TICK}
-            angle={-45}
-            textAnchor="end"
+            angle={0}
+            textAnchor="middle"
             interval={0}
             axisLine={AXIS_LINE}
             tickLine={false}
@@ -115,7 +118,7 @@ function StackedLossChart() {
             stroke="var(--water-300)"
             strokeDasharray="6 4"
             label={{
-              value: `Dz. vid.: ${summaryStats.avgMonthlyApartments}`,
+              value: `${t('tooltip_apt_avg')}: ${summaryStats.avgMonthlyApartments}`,
               position: 'right',
               style: { fill: 'var(--water-300)', fontSize: 10, fontFamily: 'JetBrains Mono, monospace' },
             }}
@@ -125,21 +128,22 @@ function StackedLossChart() {
             stackId="stack"
             fill="var(--water-500)"
             radius={[0, 0, 0, 0]}
-            animationBegin={200}
-            animationDuration={1300}
-            animationEasing="ease-out"
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           <Bar
             dataKey="losses"
             stackId="stack"
             fill="var(--loss-500)"
             radius={[4, 4, 0, 0]}
-            animationBegin={400}
-            animationDuration={1300}
-            animationEasing="ease-out"
+            animationBegin={300}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
         </BarChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }

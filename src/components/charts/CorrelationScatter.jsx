@@ -10,7 +10,9 @@ import {
   Cell,
 } from 'recharts';
 import { monthlyData, summaryStats } from '../../data/waterData';
+import { formatMonth } from '../../utils/formatters';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -29,19 +31,20 @@ function lossPctToColor(lossPct) {
 }
 
 function CustomTooltip({ active, payload }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
   const d = payload[0].payload;
 
   return (
     <div className="rounded-xl px-4 py-3 text-sm" style={TOOLTIP_STYLE}>
       <p className="font-mono text-xs mb-1" style={{ color: '#8888a0' }}>
-        {d.month}
+        {formatMonth(d.month)}
       </p>
       <p className="font-mono" style={{ color: '#f0f0f5' }}>
-        Kopa: <span className="font-bold">{d.x} m³</span>
+        {t('tooltip_total')}: <span className="font-bold">{d.x} m³</span>
       </p>
       <p className="font-mono" style={{ color: 'var(--loss-300)' }}>
-        Zudumi: <span className="font-bold">{d.y} m³</span> ({d.lossPct.toFixed(1)}%)
+        {t('tooltip_losses')}: <span className="font-bold">{d.y} m³</span> ({d.lossPct.toFixed(1)}%)
       </p>
     </div>
   );
@@ -60,7 +63,8 @@ function CorrelationScatter() {
   }, []);
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section4_title')}>
+    <div className="w-full" role="img" aria-label={t('section4_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <ScatterChart margin={{ top: 10, right: 20, left: 0, bottom: 30 }}>
           <CartesianGrid
@@ -70,7 +74,7 @@ function CorrelationScatter() {
           <XAxis
             type="number"
             dataKey="x"
-            name="Kopa"
+            name={t('tooltip_total')}
             unit=" m³"
             tick={AXIS_TICK}
             axisLine={AXIS_LINE}
@@ -85,7 +89,7 @@ function CorrelationScatter() {
           <YAxis
             type="number"
             dataKey="y"
-            name="Zudumi"
+            name={t('tooltip_losses')}
             unit=" m³"
             tick={AXIS_TICK}
             axisLine={false}
@@ -100,8 +104,9 @@ function CorrelationScatter() {
           <Tooltip content={<CustomTooltip />} cursor={{ strokeDasharray: '3 3', stroke: '#1a1a2e' }} />
           <Scatter
             data={scatterData}
-            animationBegin={200}
-            animationDuration={1300}
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           >
             {scatterData.map((entry, index) => (
               <Cell
@@ -114,6 +119,7 @@ function CorrelationScatter() {
           </Scatter>
         </ScatterChart>
       </ResponsiveContainer>
+      </ScrollChart>
 
       {/* R value label */}
       <div className="flex justify-end -mt-6 mr-4">

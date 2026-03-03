@@ -12,6 +12,7 @@ import {
 import { monthlyData, summaryStats } from '../../data/waterData';
 import { formatMonth } from '../../utils/formatters';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -45,16 +46,17 @@ function MonthlyBarChart() {
   const { t } = useTranslation();
 
   const tickFormatter = (value, index) => {
-    if (index % 4 === 0) return formatMonth(value);
+    if (index % 6 === 0) return formatMonth(value);
     return '';
   };
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section1_title')}>
+    <div className="w-full" role="img" aria-label={t('section1_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <BarChart
           data={monthlyData}
-          margin={{ top: 10, right: 120, left: 0, bottom: 30 }}
+          margin={{ top: 10, right: 120, left: 0, bottom: 15 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"
@@ -65,8 +67,8 @@ function MonthlyBarChart() {
             dataKey="month"
             tickFormatter={tickFormatter}
             tick={AXIS_TICK}
-            angle={-45}
-            textAnchor="end"
+            angle={0}
+            textAnchor="middle"
             interval={0}
             axisLine={AXIS_LINE}
             tickLine={false}
@@ -98,12 +100,13 @@ function MonthlyBarChart() {
             dataKey="total"
             fill="var(--water-500)"
             radius={[4, 4, 0, 0]}
-            animationBegin={200}
-            animationDuration={1300}
-            animationEasing="ease-out"
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
         </BarChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }

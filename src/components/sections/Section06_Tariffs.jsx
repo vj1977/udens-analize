@@ -44,7 +44,7 @@ export default function Section06_Tariffs() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ margin: "-100px" }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="rounded-xl border overflow-hidden my-8"
         style={{
@@ -57,16 +57,16 @@ export default function Section06_Tariffs() {
           <thead>
             <tr style={{ backgroundColor: 'var(--bg-tertiary)' }}>
               <th className="text-left px-5 py-3 font-medium" style={{ color: 'var(--text-secondary)' }}>
-                Datums
+                {t('label_date')}
               </th>
               <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
                 {t('chart_tariff')}
               </th>
               <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                Izmaiņa
+                {t('label_change')}
               </th>
               <th className="text-right px-5 py-3 font-medium hidden sm:table-cell" style={{ color: 'var(--text-secondary)' }}>
-                Avots
+                {t('label_source')}
               </th>
             </tr>
           </thead>
@@ -77,7 +77,7 @@ export default function Section06_Tariffs() {
                 custom={i}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true }}
+                viewport={{}}
                 variants={rowVariants}
                 className="border-t"
                 style={{
@@ -111,7 +111,7 @@ export default function Section06_Tariffs() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{}}
         transition={{ duration: 0.7, delay: 0.3 }}
         className="rounded-xl border p-6 my-8"
         style={{
@@ -120,7 +120,7 @@ export default function Section06_Tariffs() {
         }}
       >
         <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-          Zudumu izmaksas pieaugums
+          {t('label_loss_cost_growth')}
         </h3>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
           {/* 2019 */}
@@ -154,7 +154,7 @@ export default function Section06_Tariffs() {
           <motion.span
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
+            viewport={{}}
             transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.5 }}
             className="inline-flex items-center px-4 py-2 rounded-full font-mono font-bold text-lg"
             style={{

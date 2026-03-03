@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { generatePaybackCashflow } from '../../data/waterData';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -22,28 +23,29 @@ const AXIS_LINE = { stroke: '#1a1a2e' };
 const GRID_STROKE = '#1a1a2e';
 
 function PaybackTooltip({ active, payload, label }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
   const d = payload[0]?.payload;
 
   return (
     <div className="rounded-xl px-4 py-3 text-sm" style={TOOLTIP_STYLE}>
       <p className="font-mono text-xs mb-2" style={{ color: '#8888a0' }}>
-        {label}. mēnesis
+        {label}. {t('tooltip_month')}
       </p>
       <p className="font-mono" style={{ color: 'var(--save-300)' }}>
-        Ietaupījums: <span className="font-bold">{d?.saving?.toFixed(2)} EUR</span>
+        {t('tooltip_savings')}: <span className="font-bold">{d?.saving?.toFixed(2)} EUR</span>
       </p>
       <p className="font-mono" style={{ color: 'var(--loss-300)' }}>
-        Izmaksas: <span className="font-bold">{d?.cost?.toFixed(2)} EUR</span>
+        {t('tooltip_costs')}: <span className="font-bold">{d?.cost?.toFixed(2)} EUR</span>
       </p>
       <p className="font-mono" style={{ color: '#f0f0f5' }}>
-        Neto: <span className="font-bold">{d?.net?.toFixed(2)} EUR</span>
+        {t('tooltip_net')}: <span className="font-bold">{d?.net?.toFixed(2)} EUR</span>
       </p>
       <p className="font-mono mt-1" style={{
         color: d?.cumulative >= 0 ? 'var(--save-300)' : 'var(--loss-300)',
         fontWeight: 700,
       }}>
-        Kumulatīvi: {d?.cumulative?.toFixed(2)} EUR
+        {t('tooltip_cumulative')}: {d?.cumulative?.toFixed(2)} EUR
       </p>
     </div>
   );
@@ -70,7 +72,8 @@ function PaybackFlowChart({ variant = 'sano2' }) {
   }, [data]);
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section9_title')}>
+    <div className="w-full" role="img" aria-label={t('section9_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <AreaChart
           data={chartData}
@@ -97,7 +100,7 @@ function PaybackFlowChart({ variant = 'sano2' }) {
             axisLine={AXIS_LINE}
             tickLine={false}
             label={{
-              value: 'mēnesis',
+              value: t('tooltip_month'),
               position: 'insideBottomRight',
               offset: -5,
               style: { fill: '#8888a0', fontSize: 11 },
@@ -128,7 +131,7 @@ function PaybackFlowChart({ variant = 'sano2' }) {
               stroke="var(--warn-500)"
               strokeDasharray="6 4"
               label={{
-                value: `${t('payback_breakeven')}: ${breakevenMonth} men.`,
+                value: `${t('payback_breakeven')}: ${breakevenMonth} ${t('tooltip_months_short')}`,
                 position: 'top',
                 style: {
                   fill: 'var(--warn-300)',
@@ -157,8 +160,9 @@ function PaybackFlowChart({ variant = 'sano2' }) {
             fill="url(#posGrad)"
             dot={false}
             activeDot={false}
-            animationBegin={300}
-            animationDuration={1300}
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           {/* Negative area (red) */}
           <Area
@@ -168,11 +172,13 @@ function PaybackFlowChart({ variant = 'sano2' }) {
             fill="url(#negGrad)"
             dot={false}
             activeDot={false}
-            animationBegin={200}
-            animationDuration={1300}
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
         </AreaChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }

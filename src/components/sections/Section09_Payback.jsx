@@ -145,7 +145,7 @@ export default function Section09_Payback() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ margin: "-100px" }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="rounded-xl border overflow-hidden my-8"
         style={{
@@ -158,19 +158,19 @@ export default function Section09_Payback() {
             <thead>
               <tr style={{ backgroundColor: 'var(--bg-tertiary)' }}>
                 <th className="text-left px-5 py-3 font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Scenārijs
+                  {t('label_scenario')}
                 </th>
                 <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Tagad
+                  {t('label_now')}
                 </th>
                 <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Pēc
+                  {t('label_after')}
                 </th>
                 <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Ietaup. m³/g.
+                  {t('label_savings_m3_year')}
                 </th>
                 <th className="text-right px-5 py-3 font-mono font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Ietaup. EUR/g.
+                  {t('label_savings_eur_year')}
                 </th>
               </tr>
             </thead>

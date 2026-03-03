@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { tariffHistory, tariffForecast } from '../../data/waterData';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -89,7 +90,8 @@ function TariffStepChart() {
   ];
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section6_title')}>
+    <div className="w-full" role="img" aria-label={t('section6_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <AreaChart
           data={dedupedData}
@@ -146,8 +148,9 @@ function TariffStepChart() {
             dot={false}
             activeDot={{ r: 5, fill: 'var(--water-300)', stroke: 'var(--water-500)', strokeWidth: 2 }}
             connectNulls={false}
-            animationBegin={200}
-            animationDuration={1500}
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           {/* Forecast area */}
           <Area
@@ -160,8 +163,9 @@ function TariffStepChart() {
             dot={false}
             activeDot={{ r: 5, fill: 'var(--water-100)', stroke: 'var(--water-300)', strokeWidth: 2 }}
             connectNulls={false}
-            animationBegin={600}
-            animationDuration={1200}
+            animationBegin={300}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           {/* Key data point labels */}
           {keyPoints.map((kp) => {
@@ -193,6 +197,7 @@ function TariffStepChart() {
           })}
         </AreaChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }

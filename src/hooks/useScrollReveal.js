@@ -10,10 +10,7 @@ export default function useScrollReveal(threshold = 0.2) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(node); // triggerOnce
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold },
     );

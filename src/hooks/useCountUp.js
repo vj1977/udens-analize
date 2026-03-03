@@ -7,14 +7,13 @@ function easeOutQuad(t) {
 export default function useCountUp(end, duration = 2000, trigger = true) {
   const [value, setValue] = useState(0);
   const rafRef = useRef(null);
-  const hasTriggered = useRef(false);
 
   useEffect(() => {
-    if (!trigger || hasTriggered.current) {
+    if (!trigger) {
+      setValue(0);
       return;
     }
 
-    hasTriggered.current = true;
     let startTime = null;
 
     function animate(timestamp) {

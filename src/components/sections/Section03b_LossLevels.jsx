@@ -7,8 +7,10 @@ import SectionNumber from '../ui/SectionNumber';
 import SectionTitle from '../ui/SectionTitle';
 import InsightCallout from '../ui/InsightCallout';
 import ZoneLevelChart from '../charts/ZoneLevelChart';
+import useScrollReveal from '../../hooks/useScrollReveal';
 
 function PieTooltip({ active, payload }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
   const d = payload[0].payload;
 
@@ -22,7 +24,7 @@ function PieTooltip({ active, payload }) {
       }}
     >
       <p className="font-mono font-bold" style={{ color: d.color }}>
-        {d.label}: {d.months} mēneši ({d.pct}%)
+        {d.label}: {d.months} {t('payback_months')} ({d.pct}%)
       </p>
       <p className="font-mono text-xs mt-1" style={{ color: '#8888a0' }}>
         {d.range}
@@ -33,6 +35,7 @@ function PieTooltip({ active, payload }) {
 
 export default function Section03b_LossLevels() {
   const { t } = useTranslation();
+  const { ref: pieRef, isVisible: pieVisible } = useScrollReveal(0.15);
 
   return (
     <SectionWrapper id="loss-levels">
@@ -53,7 +56,7 @@ export default function Section03b_LossLevels() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="rounded-2xl border p-6"
           style={{
@@ -65,9 +68,10 @@ export default function Section03b_LossLevels() {
             className="text-sm font-medium mb-4 text-center"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Zudumu zonu sadalījums, pēc apjoma
+            {t('label_zone_distribution')}
           </p>
-          <div style={{ height: 250, minHeight: 200 }} role="img" aria-label="Zudumu zonu sadalijums">
+          <div ref={pieRef} style={{ height: 250, minHeight: 200 }} role="img" aria-label={t('label_zone_distribution')}>
+            {pieVisible && (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -79,8 +83,9 @@ export default function Section03b_LossLevels() {
                   innerRadius={60}
                   outerRadius={100}
                   paddingAngle={2}
-                  animationBegin={300}
-                  animationDuration={1200}
+                  animationBegin={0}
+                  animationDuration={1800}
+                  animationEasing="ease-in-out"
                 >
                   {lossZones.map((entry, index) => (
                     <Cell key={index} fill={entry.color} />
@@ -89,6 +94,7 @@ export default function Section03b_LossLevels() {
                 <Tooltip content={<PieTooltip />} />
               </PieChart>
             </ResponsiveContainer>
+            )}
           </div>
         </motion.div>
 
@@ -96,7 +102,7 @@ export default function Section03b_LossLevels() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="rounded-2xl border p-6 flex flex-col justify-center gap-4"
           style={{

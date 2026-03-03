@@ -14,6 +14,7 @@ import {
 import { monthlyData, summaryStats } from '../../data/waterData';
 import { formatMonth } from '../../utils/formatters';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -38,7 +39,7 @@ function CustomTooltip({ active, payload }) {
   return (
     <div className="rounded-xl px-4 py-3 text-sm" style={TOOLTIP_STYLE}>
       <p className="font-mono text-xs mb-1" style={{ color: '#8888a0' }}>
-        {d.month}
+        {formatMonth(d.month)}
       </p>
       <p className="font-mono font-bold" style={{ color: getZoneColor(d.lossPct) }}>
         {d.lossPct.toFixed(1)}%
@@ -65,16 +66,17 @@ function ZoneLevelChart() {
   }, [lossData]);
 
   const tickFormatter = (value, index) => {
-    if (index % 4 === 0) return formatMonth(value);
+    if (index % 6 === 0) return formatMonth(value);
     return '';
   };
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label={t('section3b_title')}>
+    <div className="w-full" role="img" aria-label={t('section3b_title')}>
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <ComposedChart
           data={lossData}
-          margin={{ top: 10, right: 120, left: 0, bottom: 30 }}
+          margin={{ top: 10, right: 120, left: 0, bottom: 15 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"
@@ -92,8 +94,8 @@ function ZoneLevelChart() {
             dataKey="month"
             tickFormatter={tickFormatter}
             tick={AXIS_TICK}
-            angle={-45}
-            textAnchor="end"
+            angle={0}
+            textAnchor="middle"
             interval={0}
             axisLine={AXIS_LINE}
             tickLine={false}
@@ -126,9 +128,9 @@ function ZoneLevelChart() {
           <Bar
             dataKey="lossPct"
             radius={[4, 4, 0, 0]}
-            animationBegin={200}
-            animationDuration={1300}
-            animationEasing="ease-out"
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           >
             {lossData.map((entry, index) => (
               <Cell key={index} fill={getZoneColor(entry.lossPct)} />
@@ -136,6 +138,7 @@ function ZoneLevelChart() {
           </Bar>
         </ComposedChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }

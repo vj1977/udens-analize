@@ -13,6 +13,7 @@ import {
 import { monthlyData, summaryStats } from '../../data/waterData';
 import { formatMonth } from '../../utils/formatters';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -59,7 +60,7 @@ function DualLineChart() {
   const { t } = useTranslation();
 
   const tickFormatter = (value, index) => {
-    if (index % 4 === 0) return formatMonth(value);
+    if (index % 6 === 0) return formatMonth(value);
     return '';
   };
 
@@ -73,11 +74,12 @@ function DualLineChart() {
         >
           {t('chart_apartment')}
         </p>
-        <div style={{ minHeight: 200 }} role="img" aria-label={t('chart_apartment')}>
+        <div role="img" aria-label={t('chart_apartment')}>
+          <ScrollChart height={220}>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart
               data={monthlyData}
-              margin={{ top: 10, right: 120, left: 0, bottom: 20 }}
+              margin={{ top: 10, right: 120, left: 0, bottom: 10 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -88,8 +90,8 @@ function DualLineChart() {
                 dataKey="month"
                 tickFormatter={tickFormatter}
                 tick={{ ...AXIS_TICK, fontSize: 9 }}
-                angle={-45}
-                textAnchor="end"
+                angle={0}
+                textAnchor="middle"
                 interval={0}
                 axisLine={AXIS_LINE}
                 tickLine={false}
@@ -124,11 +126,13 @@ function DualLineChart() {
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4, fill: 'var(--water-300)' }}
-                animationBegin={200}
-                animationDuration={1500}
+                animationBegin={0}
+                animationDuration={1800}
+                animationEasing="ease-in-out"
               />
             </LineChart>
           </ResponsiveContainer>
+          </ScrollChart>
         </div>
       </div>
 
@@ -140,11 +144,12 @@ function DualLineChart() {
         >
           {t('chart_losses')}
         </p>
-        <div style={{ minHeight: 200 }} role="img" aria-label={t('chart_losses')}>
+        <div role="img" aria-label={t('chart_losses')}>
+          <ScrollChart height={220}>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart
               data={monthlyData}
-              margin={{ top: 10, right: 10, left: 0, bottom: 20 }}
+              margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -167,8 +172,8 @@ function DualLineChart() {
                 dataKey="month"
                 tickFormatter={tickFormatter}
                 tick={{ ...AXIS_TICK, fontSize: 9 }}
-                angle={-45}
-                textAnchor="end"
+                angle={0}
+                textAnchor="middle"
                 interval={0}
                 axisLine={AXIS_LINE}
                 tickLine={false}
@@ -193,11 +198,13 @@ function DualLineChart() {
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4, fill: 'var(--loss-300)' }}
-                animationBegin={400}
-                animationDuration={1500}
+                animationBegin={0}
+                animationDuration={1800}
+                animationEasing="ease-in-out"
               />
             </LineChart>
           </ResponsiveContainer>
+          </ScrollChart>
         </div>
       </div>
     </div>

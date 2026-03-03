@@ -355,10 +355,10 @@ export const vendors = {
     batteryYears: 16,
     protection: 'IP68',
     midCertified: true,
-    warranty: null,
+    warranty: '5 gadi',
     readingFrequency: null,
-    monitoring247: false,
-    alerts: false,
+    monitoring247: true,
+    alerts: true,
 
     pricing: {
       twoMeters: {
@@ -574,11 +574,7 @@ export const apartmentComposition = [
 // -----------------------------------------------------------
 
 export const conclusionPoints = [
-  { number: 1, key: 'conclusion_1', highlight: '23%', highlightColor: 'red' },
-  { number: 2, key: 'conclusion_2', highlight: '2 407 m³', highlightColor: 'red' },        // CORRECTED
-  { number: 3, key: 'conclusion_3', highlight: null, highlightColor: null },
-  { number: 4, key: 'conclusion_4', highlight: '137–368 EUR', highlightColor: 'blue' },
-  { number: 5, key: 'conclusion_5', highlight: '2–4 gadi', highlightColor: 'green' },
-  { number: 6, key: 'conclusion_6', highlight: null, highlightColor: null },
-  { number: 7, key: 'conclusion_7', highlight: null, highlightColor: null },
+  { number: 1, key: 'conclusion_1', icon: '📊', highlightColor: 'blue' },
+  { number: 2, key: 'conclusion_2', icon: '🎯', highlight: '4–8%', highlightColor: 'green' },
+  { number: 3, key: 'conclusion_3', icon: '💰', highlightColor: 'green' },
 ];

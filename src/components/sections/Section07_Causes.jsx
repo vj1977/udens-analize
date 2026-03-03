@@ -103,7 +103,7 @@ export default function Section07_Causes() {
               custom={i}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ margin: "-100px" }}
               variants={cardVariants}
               className="rounded-2xl p-5 border border-white/5 flex flex-col items-center text-center transition-shadow duration-300 hover:shadow-lg"
               style={{

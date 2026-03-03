@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import { vendors, tcoComparison } from '../../data/waterData';
 import { useTranslation } from '../../i18n/LangContext';
+import ScrollChart from './ScrollChart';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#12121a',
@@ -23,6 +24,7 @@ const AXIS_LINE = { stroke: '#1a1a2e' };
 const GRID_STROKE = '#1a1a2e';
 
 function CustomTooltip({ active, payload, label }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
 
   const sano = payload.find((p) => p.dataKey === 'sano');
@@ -31,7 +33,7 @@ function CustomTooltip({ active, payload, label }) {
   return (
     <div className="rounded-xl px-4 py-3 text-sm" style={TOOLTIP_STYLE}>
       <p className="font-mono text-xs mb-2" style={{ color: '#8888a0' }}>
-        {label}. mēnesis
+        {label}. {t('tooltip_month')}
       </p>
       {sano && (
         <p className="font-mono" style={{ color: 'var(--water-300)' }}>
@@ -69,7 +71,8 @@ function TCOComparisonChart() {
   const crossoverMonth = tcoComparison.breakeven2sk.months;
 
   return (
-    <div className="w-full" style={{ minHeight: 300 }} role="img" aria-label="TCO Comparison">
+    <div className="w-full" role="img" aria-label="TCO Comparison">
+      <ScrollChart height={380}>
       <ResponsiveContainer width="100%" height={380}>
         <LineChart
           data={data}
@@ -86,7 +89,7 @@ function TCOComparisonChart() {
             axisLine={AXIS_LINE}
             tickLine={false}
             label={{
-              value: 'mēnesis',
+              value: t('tooltip_month'),
               position: 'insideBottomRight',
               offset: -5,
               style: { fill: '#8888a0', fontSize: 11 },
@@ -115,8 +118,9 @@ function TCOComparisonChart() {
             strokeWidth={2.5}
             dot={false}
             activeDot={{ r: 5, fill: 'var(--water-300)' }}
-            animationBegin={200}
-            animationDuration={1500}
+            animationBegin={0}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           {/* RNP line (green, flat) */}
           <Line
@@ -127,8 +131,9 @@ function TCOComparisonChart() {
             strokeWidth={2.5}
             dot={false}
             activeDot={{ r: 5, fill: 'var(--save-300)' }}
-            animationBegin={400}
-            animationDuration={1500}
+            animationBegin={300}
+            animationDuration={1800}
+            animationEasing="ease-in-out"
           />
           {/* Crossover marker */}
           <ReferenceDot
@@ -139,7 +144,7 @@ function TCOComparisonChart() {
             stroke="var(--warn-300)"
             strokeWidth={2}
             label={{
-              value: `~${crossoverMonth} men.`,
+              value: `~${crossoverMonth} ${t('tooltip_months_short')}`,
               position: 'top',
               style: {
                 fill: 'var(--warn-300)',
@@ -152,6 +157,7 @@ function TCOComparisonChart() {
           />
         </LineChart>
       </ResponsiveContainer>
+      </ScrollChart>
     </div>
   );
 }
